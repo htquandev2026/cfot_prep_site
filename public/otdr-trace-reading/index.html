@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Read an OTDR Trace: Events, Gainers &amp; Ghosts</title>
+<meta name="description" content="Learn to read an OTDR trace: backscatter slope, reflective and non-reflective events, dead zones, gainers, ghosts, bends and distance. Worked examples for the CFOT exam.">
+<link rel="canonical" href="https://cfotprep.com/otdr-trace-reading/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CFOT Prep">
+<meta property="og:title" content="How to Read an OTDR Trace: Events, Gainers &amp; Ghosts">
+<meta property="og:description" content="Learn to read an OTDR trace: backscatter slope, reflective and non-reflective events, dead zones, gainers, ghosts, bends and distance. Worked examples for the CFOT exam.">
+<meta property="og:url" content="https://cfotprep.com/otdr-trace-reading/">
+<meta property="og:image" content="https://cfotprep.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C2410C">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cfotprep.com/"}, {"@type": "ListItem", "position": 2, "name": "OTDR trace reading", "item": "https://cfotprep.com/otdr-trace-reading/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><a class="brand" href="/"><img src="/icon-192.png" alt="" width="34" height="34">CFOT Prep</a><nav class="nav" aria-label="Main"><a href="/cfot-exam/">CFOT exam</a><a href="/fiber-optic-loss-budget/">Loss budget &amp; dB</a><a href="/otdr-trace-reading/" aria-current="page">OTDR traces</a><a href="/fiber-optic-formula-sheet/">Formula sheet</a><a href="/cfot-practice-test/">Free practice test</a></nav></div></header>
+<main id="main">
+
+<section class="hero page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>OTDR trace reading</li></ol></nav>
+  <h1>How to read an OTDR trace</h1>
+  <p class="lead">What every bump on the trace means, how to measure attenuation and distance, and how to spot
+  gainers, ghosts and bends, with worked examples for the CFOT exam.</p>
+</div></section>
+<div class="wrap narrow">
+  <h2>Anatomy of a trace</h2>
+  <figure class="trace"><svg viewBox="0 0 640 270" role="img" aria-label="Schematic OTDR trace with labeled events">
+<g stroke="#26302A" stroke-width="1">
+<line x1="40" y1="20" x2="40" y2="240"/><line x1="40" y1="240" x2="620" y2="240"/>
+<line x1="40" y1="80" x2="620" y2="80" stroke-dasharray="3 5"/><line x1="40" y1="160" x2="620" y2="160" stroke-dasharray="3 5"/>
+</g>
+<polyline fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linejoin="round" points="
+40,240 46,28 56,62 70,66 210,86 212,96 350,114 352,44 358,122 500,140 502,34 510,226 520,232 530,224 540,234 550,228 560,236 575,229 590,235 605,230 620,236"/>
+<g fill="#9FB8AC" font-size="13" font-family="system-ui, sans-serif">
+<text x="52" y="18">Launch / dead zone</text>
+<text x="100" y="58">Backscatter slope = dB/km</text>
+<text x="190" y="120">Fusion splice</text><text x="190" y="136">(step, no spike)</text>
+<text x="255" y="34">Connector</text><text x="255" y="50">(spike + step)</text>
+<text x="470" y="24">Fiber end</text>
+<text x="525" y="214">Noise</text>
+<text x="520" y="262">Distance →</text>
+<text x="8" y="140" transform="rotate(-90 14 140)">Power (dB)</text>
+</g></svg>
+<figcaption>Schematic trace, not to scale. Reflective events (connectors, mechanical splices, the fiber end) show a spike; fusion splices and bends show only a step down.</figcaption></figure>
+  <div class="prose"><ul>
+    <li><strong>Backscatter slope:</strong> the straight sloped line. Its steepness is the fiber attenuation in dB/km.</li>
+    <li><strong>Non-reflective event:</strong> a step down with no spike. Fusion splices and bends.</li>
+    <li><strong>Reflective event:</strong> a spike, then a step. Connectors, mechanical splices, cracks.</li>
+    <li><strong>Fiber end:</strong> a large spike, then the trace drops into noise.</li>
+    <li><strong>Dead zone:</strong> after a big reflection the OTDR is blinded for a short distance. A launch cable
+      moves the first connector past it; a receive cable lets you measure the last connector.</li>
+  </ul></div>
+  <h2>Worked examples</h2>
+  <ul class="toc"><li><a href="#gainer">The &quot;gainer&quot;: average both directions</a></li><li><a href="#distance">Distance from the round trip</a></li><li><a href="#slope">Slope = attenuation</a></li><li><a href="#bend">Bend or splice? Compare 1310 and 1550</a></li><li><a href="#reflective">Reflective or not?</a></li><li><a href="#ghost">Ghosts on the trace</a></li></ul>
+  <article class="example" id="gainer"><h3>The &quot;gainer&quot;: average both directions</h3><p>Shooting A→B, a splice shows a 0.08 dB GAIN. Shooting B→A, the same splice shows a 0.24 dB loss. What is the real splice loss?</p><code class="formula">Splice loss = (loss A→B + loss B→A) ÷ 2</code><ol><li>A→B as a loss: −0.08 dB</li><li>(−0.08 + 0.24) ÷ 2 = 0.08 dB</li></ol><p>Answer: <span class="ans">0.08 dB</span></p><p class="callout warn"><strong>Trap:</strong> A gainer is not a gain. It happens when the fiber after the splice backscatters more light (different fiber). One direction lies; the average is the truth.</p></article><article class="example" id="distance"><h3>Distance from the round trip</h3><p>An OTDR pulse echo returns after 50 µs. The group index is 1.468. How far away is the event?</p><code class="formula">Distance = (c × t) ÷ (2 × n)</code><ol><li>c × t = 300,000,000 m/s × 0.000050 s = 15,000 m</li><li>15,000 ÷ (2 × 1.468) = 5,109 m</li></ol><p>Answer: <span class="ans">about 5.11 km</span></p><p class="callout warn"><strong>Trap:</strong> Forgetting the ÷ 2 doubles the distance: the light goes out AND back.</p></article><article class="example" id="slope"><h3>Slope = attenuation</h3><p>Cursor A at 2.0 km reads −10.20 dB, cursor B at 7.0 km reads −11.95 dB on a clean stretch of fiber. What is the attenuation?</p><code class="formula">dB/km = Δ dB ÷ Δ km</code><ol><li>Δ dB: 11.95 − 10.20 = 1.75 dB</li><li>Δ km: 7.0 − 2.0 = 5.0 km</li><li>1.75 ÷ 5.0 = 0.35 dB/km</li></ol><p>Answer: <span class="ans">0.35 dB/km</span></p><p class="callout warn"><strong>Trap:</strong> Place both cursors on straight backscatter, never across an event.</p></article><article class="example" id="bend"><h3>Bend or splice? Compare 1310 and 1550</h3><p>An event shows 0.10 dB at 1310 nm and 0.60 dB at 1550 nm. Splice or bend?</p><code class="formula">Bends lose much more at longer wavelengths; splices are about the same at both</code><ol><li>0.60 dB at 1550 is six times the 1310 loss</li><li>Loss that grows with wavelength = macrobend</li></ol><p>Answer: <span class="ans">A bend (or stress point)</span></p></article><article class="example" id="reflective"><h3>Reflective or not?</h3><p>One event has a spike then a step down; another is only a step down. Which is the connector?</p><code class="formula">Connector / mechanical splice / break = reflective (spike); fusion splice / bend = non-reflective (step only)</code><ol><li>A spike means light bounced back from a glass–air gap</li><li>Fusion splices have no gap, so no spike</li></ol><p>Answer: <span class="ans">The spike is the connector; the plain step is a fusion splice or bend</span></p></article><article class="example" id="ghost"><h3>Ghosts on the trace</h3><p>A reflective event appears past the end of the fiber, at exactly twice the distance of a strong connector. Real or ghost?</p><code class="formula">Ghost = echo of a strong reflection; appears at a multiple of that distance with no loss after it</code><ol><li>It sits at 2× a strong reflection</li><li>There is no loss step after it and it is past the fiber end</li></ol><p>Answer: <span class="ans">A ghost. Clean/replace the reflective connector or use a launch cable</span></p></article>
+  <section class="band"><h2>Read OTDR traces on your phone</h2><p>The app&#x27;s trace reader generates new traces with gainers, ghosts, bends, breaks, splitters and dead zones, and checks your reading step by step. The gainer problem is free.</p><div class="cta-row"><span class="btn btn-light" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.540 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.940-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.53zM14.18 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg>Coming soon to the App Store</span><a class="btn btn-outline-light" href="/cfot-practice-test/">Try the free practice test</a></div></section>
+</div>
+</main>
+<footer><div class="wrap">
+<div class="foot-grid">
+  <div><h4>CFOT Prep</h4><ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/cfot-exam/">CFOT exam guide</a></li>
+    <li><a href="/cfot-practice-test/">Free practice test</a></li>
+    <li><a href="/fiber-optic-loss-budget/">Loss budget & dB math</a></li>
+    <li><a href="/otdr-trace-reading/">OTDR trace reading</a></li>
+    <li><a href="/fiber-optic-formula-sheet/">Formula sheet</a></li>
+  </ul></div>
+  <div><h4>Topics</h4><ul><li><a href="/cfot-exam/fiber-theory/">Fiber theory</a></li><li><a href="/cfot-exam/cables-components/">Cables &amp; components</a></li><li><a href="/cfot-exam/connectors-termination/">Connectors &amp; termination</a></li><li><a href="/cfot-exam/splicing/">Splicing</a></li><li><a href="/cfot-exam/testing-troubleshooting/">Testing &amp; troubleshooting</a></li><li><a href="/cfot-exam/installation-safety/">Installation &amp; safety</a></li><li><a href="/cfot-exam/loss-budget-db-math/">Loss budget &amp; dB math</a></li><li><a href="/cfot-exam/networks-applications/">Networks &amp; applications</a></li></ul></div>
+  <div><h4>Help</h4><ul>
+    <li><a href="/support/">Support</a></li>
+    <li><a href="/privacy/">Privacy policy</a></li>
+    <li><a href="mailto:htquandev2026@gmail.com">htquandev2026@gmail.com</a></li>
+  </ul></div>
+</div>
+<p class="disclaimer">CFOT Prep is an independent study aid. It is not affiliated with, endorsed by or sponsored
+by The Fiber Optic Association, Inc. (FOA). CFOT is a certification of the FOA. All questions are original
+practice questions. Exam rules and fees are set by the FOA and your training school; confirm them before you
+test. © 2026 CFOT Prep</p>
+</div></footer>
+
+</body>
+</html>

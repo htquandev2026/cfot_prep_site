@@ -1,0 +1,21 @@
+# CFOT Prep
+
+> Exam prep app for the FOA CFOT (Certified Fiber Optic Technician) written exam. 2,500 original practice questions, 20 step-by-step dB math and OTDR trace problem types, 72 concept cards and a 100-question timed simulator. iPhone and iPad. Free to start; $39.99 one-time. Independent; not affiliated with the FOA.
+
+## Pages
+
+- [CFOT exam](https://cfotprep.com/cfot-exam/)
+- [Loss budget & dB](https://cfotprep.com/fiber-optic-loss-budget/)
+- [OTDR traces](https://cfotprep.com/otdr-trace-reading/)
+- [Formula sheet](https://cfotprep.com/fiber-optic-formula-sheet/)
+- [Free practice test](https://cfotprep.com/cfot-practice-test/)
+- [Fiber theory](https://cfotprep.com/cfot-exam/fiber-theory/)
+- [Cables & components](https://cfotprep.com/cfot-exam/cables-components/)
+- [Connectors & termination](https://cfotprep.com/cfot-exam/connectors-termination/)
+- [Splicing](https://cfotprep.com/cfot-exam/splicing/)
+- [Testing & troubleshooting](https://cfotprep.com/cfot-exam/testing-troubleshooting/)
+- [Installation & safety](https://cfotprep.com/cfot-exam/installation-safety/)
+- [Loss budget & dB math](https://cfotprep.com/cfot-exam/loss-budget-db-math/)
+- [Networks & applications](https://cfotprep.com/cfot-exam/networks-applications/)
+- [Support](https://cfotprep.com/support/)
+- [Privacy policy](https://cfotprep.com/privacy/)
