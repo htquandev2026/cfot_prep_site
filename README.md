@@ -31,8 +31,20 @@ app's **free set** are published (same rule as `freeQuestionIds`), each on one p
 - `APP_STORE`: set when the app is live → "Coming soon" becomes "Download".
 - `PRICE`, `CONTACT`, `SITE_UPDATED`.
 
-## Hosting
+## Hosting: GitHub Pages + Cloudflare DNS (same setup as passwateroperator.com)
 
-Cloudflare Pages, exactly as in `water_prep_site/README.md`: no build command,
-output directory `public`, add the custom domain, www → apex redirect rule, then
-submit `sitemap.xml` in Google Search Console.
+1. Push to `main` → `.github/workflows/pages.yml` publishes `public/`.
+   Repo must be public; Settings → Pages → Source: **GitHub Actions**,
+   Custom domain `cfotprep.com`, then **Enforce HTTPS** once it can be ticked.
+2. Cloudflare DNS for `cfotprep.com`, **DNS only** (grey cloud):
+   `A @` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`;
+   `CNAME www` → `htquandev2026.github.io`.
+3. `build.py` writes `public/CNAME` and `public/.nojekyll`.
+4. Google Search Console → add Domain property → submit
+   `https://cfotprep.com/sitemap.xml`. Same in Bing Webmaster Tools.
+
+## App Store Connect
+
+- Support URL: `https://cfotprep.com/support/`
+- Privacy Policy URL: `https://cfotprep.com/privacy/`
+- Marketing URL: `https://cfotprep.com/`

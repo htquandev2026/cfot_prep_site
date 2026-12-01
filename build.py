@@ -917,6 +917,9 @@ def build_meta():
     (OUT / '_headers').write_text(
         '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n'
         '/*.png\n  Cache-Control: public, max-age=604800\n', encoding='utf-8')
+    # GitHub Pages: custom domain + skip Jekyll.
+    (OUT / 'CNAME').write_text(DOMAIN.split('//')[1] + '\n', encoding='utf-8')
+    (OUT / '.nojekyll').write_text('', encoding='utf-8')
 
 
 def main():
