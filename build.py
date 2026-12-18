@@ -29,6 +29,9 @@ APP_STORE_ID = '6840890342'
 PRICE = '$39.99'
 SITE_UPDATED = '2026-12-18'
 GSC_VERIFY = None
+# Cloudflare Web Analytics token for this domain (each domain has its own).
+# None = no beacon on any page.
+CF_ANALYTICS_TOKEN = 'e8d92f30d9124537ae4bfd3afbe3cec9'
 FREE_COUNT = 100           # must match freeQuestionIds(count:) in the app
 N_MATH = 20
 
@@ -333,6 +336,14 @@ def breadcrumbs(crumbs):
     return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{vis}</ol></nav>', jsonld(data)
 
 
+def analytics():
+    """Cloudflare Web Analytics beacon, placed right before </body>."""
+    if not CF_ANALYTICS_TOKEN:
+        return ''
+    return ('<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
+            f"data-cf-beacon='{json.dumps({'token': CF_ANALYTICS_TOKEN})}'></script>\n")
+
+
 PAGES = []
 
 
@@ -373,7 +384,7 @@ def page(path, title, desc, body, *, ld=(), quiz=False, priority='0.7', index=Tr
 </main>
 {footer()}
 {'<script src="/quiz.js" defer></script>' if quiz else ''}
-</body>
+{analytics()}</body>
 </html>
 '''
     dest = OUT / path / 'index.html' if not path.endswith('.html') else OUT / path
@@ -794,7 +805,7 @@ def build_test():
 def build_privacy():
     body = f'''
 <section class="hero page-hero"><div class="wrap"><h1>Privacy policy</h1>
-<p class="lead">{BRAND} · Effective 30 November 2026</p></div></section>
+<p class="lead">{BRAND} · Effective 18 December 2026</p></div></section>
 <div class="wrap prose">
 <h2>The short version</h2>
 <p>{BRAND} does not collect, store or share any personal information. There are no accounts, no ads, no
@@ -809,7 +820,8 @@ locally and never sent anywhere.</li></ul>
 <p>Purchases are handled by Apple (App Store) or Google (Google Play). We never receive your name, email or
 payment details. The store only tells the app that a purchase was completed.</p>
 <h2>This website</h2>
-<p>This website does not use cookies, analytics or advertising trackers. Our hosting provider may keep standard
+<p>This website uses Cloudflare Web Analytics, a privacy-first, cookieless service, to count visits in
+aggregate. It does not use cookies, advertising trackers, or track you across sites. Our hosting provider may keep standard
 server logs (such as IP address and browser type) for security, for a limited time.</p>
 <h2>Children</h2>
 <p>The app is made for adults preparing for a professional exam and is not directed at children.</p>
