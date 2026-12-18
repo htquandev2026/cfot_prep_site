@@ -23,10 +23,11 @@ OUT = ROOT / 'public'
 DOMAIN = 'https://cfotprep.com'
 BRAND = 'CFOT Prep'
 CONTACT = 'htquandev2026@gmail.com'
-# Set once the app is live, e.g. 'https://apps.apple.com/app/cfot-prep/id...'
-APP_STORE = None
+# App Store listing (live since 2026-12-18)
+APP_STORE = 'https://apps.apple.com/us/app/cfot-prep-fiber-optic-exam/id6840890342'
+APP_STORE_ID = '6840890342'
 PRICE = '$39.99'
-SITE_UPDATED = '2026-11-30'
+SITE_UPDATED = '2026-12-18'
 GSC_VERIFY = None
 FREE_COUNT = 100           # must match freeQuestionIds(count:) in the app
 N_MATH = 20
@@ -339,12 +340,13 @@ def page(path, title, desc, body, *, ld=(), quiz=False, priority='0.7', index=Tr
     canon = url(path)
     verify = f'<meta name="google-site-verification" content="{GSC_VERIFY}">' if GSC_VERIFY else ''
     robots = '' if index else '<meta name="robots" content="noindex">'
+    banner = f'<meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">\n' if APP_STORE else ''
     out = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
+{banner}<title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
 {robots}{verify}
@@ -909,7 +911,7 @@ def build_meta():
              f'> Exam prep app for the FOA CFOT (Certified Fiber Optic Technician) written exam. {fmt(TOTAL_Q)} '
              f'original practice questions, {N_MATH} step-by-step dB math and OTDR trace problem types, {N_CARDS} '
              f'concept cards and a 100-question timed simulator. iPhone and iPad. Free to start; {PRICE} one-time. '
-             f'Independent; not affiliated with the FOA.', '', '## Pages', '']
+             f'Independent; not affiliated with the FOA.', '', *([f'Download: {APP_STORE}', ''] if APP_STORE else []), '## Pages', '']
     lines += [f'- [{t}]({url(p)})' for p, t in NAV]
     lines += [f'- [{d["short"]}]({url("cfot-exam/" + d["slug"] + "/")})' for d in DOMAINS]
     lines += [f'- [Support]({url("support/")})', f'- [Privacy policy]({url("privacy/")})', '']

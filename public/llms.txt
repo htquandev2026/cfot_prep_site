@@ -2,6 +2,8 @@
 
 > Exam prep app for the FOA CFOT (Certified Fiber Optic Technician) written exam. 2,500 original practice questions, 20 step-by-step dB math and OTDR trace problem types, 72 concept cards and a 100-question timed simulator. iPhone and iPad. Free to start; $39.99 one-time. Independent; not affiliated with the FOA.
 
+Download: https://apps.apple.com/us/app/cfot-prep-fiber-optic-exam/id6840890342
+
 ## Pages
 
 - [CFOT exam](https://cfotprep.com/cfot-exam/)
